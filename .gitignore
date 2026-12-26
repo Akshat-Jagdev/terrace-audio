@@ -1,0 +1,23 @@
+# Publish source only: ignore everything, then list what belongs in the repository.
+*
+!.gitignore
+!README.md
+!Info.plist
+!build.sh
+!test.sh
+!Terrace.swift
+!Calibration.swift
+!Microphone.swift
+!Match.swift
+!Outdoor.swift
+!Probe.swift
+!Volume.swift
+!DeviceLevel.swift
+!SystemVolume.swift
+!Tone.swift
+!Tone.h
+!Tone.m
+!ToneCheck.m
+!DelayCheck.m
+!OutdoorCheck.m
+!LiveMixerCheck.m
