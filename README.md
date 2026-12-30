@@ -6,6 +6,16 @@ A native macOS app that plays your Mac's audio through two different Bluetooth s
 
 Swift and SwiftUI for the app, C with Core Audio for the real-time renderer, Accelerate for signal processing. No third-party dependencies.
 
+## The problem that shaped it
+
+The first outdoor calibrations failed. The app played short system sounds and listened for them with the Mac's microphone. Turned down, they were lost among voices and the kitchen exhaust. Turned up, they overloaded the microphone.
+
+Three changes fixed it:
+
+- **A test sound that carries further.** The outdoor test plays a half-second sweep at the same peak level as before. It holds that level throughout, so it carries far more energy than a short system sound.
+- **Overload detection.** If the microphone overloads, the app halves the test level and tries again. This happened in the second run below, and the calibration still finished.
+- **Noise rejection.** The app searches the recording for the exact shape of the sweep and plays down steady sounds such as fan hum and low voices. If the match is not clear, it rejects the reading instead of guessing.
+
 ## Results so far
 
 Two live outdoor calibrations on 24 December 2026, with a JBL PartyBox Club 120 and a PartyPal 300. The app accepts a calibration only after three readings in a row within 6 ms.
